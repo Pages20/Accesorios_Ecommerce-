@@ -1,0 +1,39 @@
+/* ============================================
+   Variables globales
+   Colores, tipografías y tamaños del sistema
+   ============================================ */
+
+:root {
+    /* Paleta Rosa */
+    --color-rosa-50:  #fff0f3;
+    --color-rosa-100: #ffe0e6;
+    --color-rosa-200: #ffc8d6;
+    --color-rosa-300: #ffa0b8;
+    --color-rosa-400: #ff7599;
+    --color-rosa-500: #ff4d7a;
+    --color-rosa-600: #e6335e;
+    --color-rosa-700: #c4264a;
+
+    /* Paleta Lila */
+    --color-lila-50:  #f5f0ff;
+    --color-lila-100: #ebe0ff;
+    --color-lila-200: #d4bfff;
+    --color-lila-300: #b38fff;
+    --color-lila-400: #9966ff;
+    --color-lila-500: #7b3ff2;
+    --color-lila-600: #6b21e8;
+
+    /* Neutros */
+    --color-crema: #fdf9f6;
+
+    /* Tipografías */
+    --font-display: 'Playfair Display', serif;
+    --font-body:    'Lato', sans-serif;
+
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+
+    /* Tamaños base */
+    --navbar-height: 5rem;
+    --navbar-height-small: 4.25rem;
+}

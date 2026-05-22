@@ -1,0 +1,33 @@
+/* ============================================
+   Estilos base
+   Body, tipografía general y utilidades base
+   ============================================ */
+
+body {
+    font-family: var(--font-body), 'Lato', sans-serif;
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: var(--font-display), 'Playfair Display', serif;
+}
+
+/* Texto con degradado animado */
+.gradient-text {
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2, #ff4d7a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* Efecto vidrio (glassmorphism) */
+.glass {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Contador animado */
+.counter { display: inline-block; }

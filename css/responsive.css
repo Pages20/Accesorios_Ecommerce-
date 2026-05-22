@@ -1,0 +1,32 @@
+/* ============================================
+   Estilos responsive
+   La mayoría del responsive se maneja con
+   utilidades de Tailwind (sm/md/lg/xl).
+   Aquí se incluyen ajustes específicos.
+   ============================================ */
+
+/* Móvil pequeño */
+@media (max-width: 480px) {
+    .search-input:focus { width: 100%; }
+}
+
+/* Tabletas y dispositivos medianos */
+@media (max-width: 768px) {
+    .age-selector { gap: 6px; }
+    .age-chip {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Reducir movimiento por accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

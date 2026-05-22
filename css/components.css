@@ -1,0 +1,251 @@
+/* ============================================
+   Componentes reutilizables
+   Botones, tarjetas, formularios, filtros, etc.
+   ============================================ */
+
+/* -------- Botones primario y secundario -------- */
+.btn-primary {
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 77, 122, 0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+    border: 2px solid #ff4d7a;
+    color: #ff4d7a;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+.btn-secondary:hover {
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+.btn-secondary:hover::before { width: 100%; }
+
+/* -------- Insignia genérica -------- */
+.badge {
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+}
+
+/* -------- Enlaces de navegación con subrayado animado -------- */
+.nav-link { position: relative; }
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover::after { width: 100%; }
+
+/* -------- Tarjetas de producto -------- */
+.product-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(255, 77, 122, 0.12);
+}
+.product-card:hover .product-img { transform: scale(1.1); }
+.product-card:hover .product-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+.product-img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.product-actions { transition: all 0.3s ease; }
+
+/* -------- Tarjeta de testimonio -------- */
+.testimonial-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* -------- Tarjeta de categoría -------- */
+.category-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.category-card:hover { transform: translateY(-16px) scale(1.02); }
+.category-card:hover .cat-icon { transform: rotate(10deg) scale(1.1); }
+.cat-icon { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* -------- Botones de filtro -------- */
+.filter-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+.filter-btn.active {
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 77, 122, 0.3);
+}
+.filter-btn:hover:not(.active) {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* -------- Métodos de pago -------- */
+.payment-method {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.payment-method:hover,
+.payment-method.selected {
+    border-color: #ff4d7a;
+    background: #fff0f3;
+    box-shadow: 0 4px 15px rgba(255, 77, 122, 0.15);
+}
+
+/* -------- Buscador -------- */
+.search-input { transition: all 0.3s ease; }
+.search-input:focus { width: 280px; }
+
+/* -------- Select de ordenamiento -------- */
+.sort-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+
+/* -------- Esqueleto de carga (skeleton) -------- */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+
+/* -------- Etiqueta (tag) -------- */
+.tag {
+    position: relative;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.tag:hover { transform: scale(1.1); }
+
+/* -------- Barra de progreso -------- */
+.progress-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #ff4d7a, #7b3ff2);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+/* -------- Tooltip -------- */
+.tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: #333;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #333;
+}
+.has-tooltip:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* -------- Selector de edad -------- */
+.age-selector {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.age-chip {
+    padding: 8px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.age-chip:hover {
+    border-color: #ff4d7a;
+    color: #ff4d7a;
+}
+.age-chip.selected {
+    background: linear-gradient(135deg, #ff4d7a, #7b3ff2);
+    color: white;
+    border-color: transparent;
+}
+
+/* -------- Wishlist (botón corazón) -------- */
+.wishlist-btn { transition: all 0.3s ease; }
+.wishlist-btn:hover { transform: scale(1.2); }
+.wishlist-btn.active { animation: heartBeat 0.8s; }
+
+/* -------- Zoom en imagen -------- */
+.img-zoom-container { overflow: hidden; }
+.img-zoom-container img { transition: transform 0.5s ease; }
+.img-zoom-container:hover img { transform: scale(1.15); }
+
+/* -------- Modal backdrop -------- */
+.modal-backdrop {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal-backdrop.active { opacity: 1; }
+
+/* -------- Onda de clic (ripple) -------- */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
